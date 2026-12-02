@@ -281,7 +281,7 @@ button {
 }
 
 /* Photo in the card, always the same size */
-.card-image img {
+.card-photo {
     width: 100%;
     aspect-ratio: 16 / 10;    /* same shape for every photo */
     object-fit: cover;
@@ -324,8 +324,7 @@ button {
 .poppy {
     width: 16px;
     height: 16px;
-    filter: grayscale(1);
-    opacity: 0.6;
+    filter: grayscale(1) brightness(1.8);   /* red poppy becomes light grey */
 }
 
 /* Poppy red when the place is visited */
@@ -927,6 +926,7 @@ button {
 
 /* Value in white */
 .info-value {
+    flex: 1;                  /* takes the rest of the row, so it does not jump to a new line */
     font-weight: 500;
 }
 
