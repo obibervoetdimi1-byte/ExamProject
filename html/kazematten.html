@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic page settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Kazematten | Hidden Ypres</title>
+
+    <!-- Link to the stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="with-sticky-bar">
+
+    <!-- Header with logo and menu -->
+    <header class="site-header">
+        <a href="../index.html" class="logo">Hidden Ypres</a>
+
+        <!-- Menu button with 3 lines, only visible on phone -->
+        <button class="menu-button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Main menu -->
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html" data-nl="Home">Home</a></li>
+                <li><a href="route.html" data-nl="De route">The Route</a></li>
+                <li><a href="belfry.html" data-nl="Belfort">Belfry tower</a></li>
+                <li><a href="ramparts.html" data-nl="Ramparts Cemetery">Ramparts Cemetery</a></li>
+                <li><a href="kazematten.html" class="active" data-nl="De Kazematten">The Kazematten</a></li>
+            </ul>
+
+            <!-- Language switch -->
+            <div class="language-switch">
+                <button class="active" data-lang="en">EN</button>
+                <button data-lang="nl">NL</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Top of the page: text and photo -->
+        <section class="place-hero">
+
+            <!-- Text on the left -->
+            <div class="place-text">
+                <h1 data-nl="De Kazematten">The Kazematten</h1>
+                <p class="place-subtitle" data-nl="Een brouwerij in de oude legergewelven">A brewery in the old army vaults</p>
+                <p data-nl="Tijdens de oorlog schuilden Britse soldaten in gewelven zoals deze, en een tijdlang drukten ze hier hun eigen grappige krant, de Wipers Times. Vandaag is het de stadsbrouwerij.">During the war British soldiers sheltered in vaults like these, and for a while they printed their own funny newspaper here, the Wipers Times. Today it is the city brewery.</p>
+
+                <!-- Audio player -->
+                <div class="audio-player">
+                    <audio src="../audio/kazematten.mp3"></audio>
+                    <button class="audio-button">
+                        <img src="../images/play.svg" alt="Play" class="play-icon">
+                        <img src="../images/pause.svg" alt="Pause" class="pause-icon">
+                    </button>
+                    <div class="audio-info">
+                        <p class="audio-label" data-nl="Luister ter plaatse">Listen on the spot</p>
+                        <p class="audio-title" data-nl="De Wipers Times drukken in de gewelven">Printing the Wipers Times in the vaults</p>
+                        <div class="audio-bar"><div class="audio-progress"></div></div>
+                    </div>
+                    <span class="audio-time">0:00</span>
+                </div>
+                <p class="audio-note" data-nl="Verhaal gebaseerd op echte gebeurtenissen, stem gemaakt met AI">Story inspired by real events, voice made with AI</p>
+
+                <!-- Read more and visited button -->
+                <div class="place-actions">
+                    <a href="#more-info" class="button" data-nl="Lees meer">Read more</a>
+                    <button class="visited-toggle" data-place="kazematten">
+                        <img src="../images/poppy.svg" alt="" class="poppy">
+                        <span class="visited-text">Mark as visited</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main photo -->
+            <div class="place-photo">
+                <img src="../images/kazematten-main.webp" alt="The old brick walls and doors of the Kazematten" class="black-and-white">
+            </div>
+
+        </section>
+
+        <!-- More info: then and now, story and practical info -->
+        <section class="more-info" id="more-info">
+
+            <!-- Then and now slider -->
+            <div class="compare">
+                <img src="../images/kazematten-then.webp" alt="The ramparts of Ypres in 1919" class="compare-then black-and-white">
+                <img src="../images/kazematten-main.webp" alt="The old brick walls and doors of the Kazematten today" class="compare-now black-and-white">
+                <div class="compare-line"></div>
+                <span class="compare-label compare-label-then" data-nl="1919">1919</span>
+                <span class="compare-label compare-label-now" data-nl="Vandaag">Today</span>
+                <input type="range" class="compare-slider" min="0" max="100" value="50">
+            </div>
+
+            <!-- Text and practical info -->
+            <div class="more-info-text">
+                <h2 data-nl="Het verhaal">The story</h2>
+                <p data-nl="De Kazematten zijn gewelven in de stadswallen, gebouwd eind 17e eeuw. In de oorlog schuilden duizenden Britse soldaten in zulke gewelven, veilig voor de granaten.">The Kazematten are vaults inside the city walls, built in the late 1600s. In the war thousands of British soldiers sheltered in vaults like these, safe from the shells.</p>
+                <p data-nl="In 1916 vonden soldaten van de Sherwood Foresters een oude drukpers in de ruïnes en maakten ze de Wipers Times, een krant vol grappen over de oorlog. Sinds 2014 zit hier de stadsbrouwerij, die een bier brouwt met de naam Wipers Times.">In 1916 soldiers of the Sherwood Foresters found an old printing press in the ruins and made the Wipers Times, a paper full of jokes about the war. Since 2014 these vaults are home to the city brewery, which brews a beer called Wipers Times.</p>
+
+                <h2 data-nl="Meer info">More info</h2>
+                <div class="info-list">
+                    <div class="info-row">
+                        <p class="info-name" data-nl="Openingsuren">Opening hours</p>
+                        <p class="info-value" data-nl="Rondleidingen op vaste dagen, zie kazematten.be">Tours on set days, see kazematten.be</p>
+                    </div>
+                    <div class="info-row">
+                        <p class="info-name" data-nl="Prijs">Price</p>
+                        <p class="info-value" data-nl="Rondleidingen en proeverijen, betalend">Tours and tastings, paid</p>
+                    </div>
+                    <div class="info-row">
+                        <p class="info-name" data-nl="Trappen en paden">Stairs and paths</p>
+                        <p class="info-value" data-nl="Gelijkvloers">Ground level</p>
+                    </div>
+                    <div class="info-row">
+                        <p class="info-name" data-nl="Toiletten">Toilets nearby</p>
+                        <p class="info-value" data-nl="In de brouwerij">Inside the brewery</p>
+                    </div>
+                </div>
+
+                <p class="tip" data-nl="Tip: boek een rondleiding en sluit je wandeling af met een lokaal biertje.">Tip: book a tour and end your walk with a local beer.</p>
+
+                <!-- Buttons -->
+                <div class="button-row">
+                    <a href="route.html" class="button button-outline" data-nl="Route">Route</a>
+                    <a href="../index.html#last-post" class="button" data-nl="Volgende: De Last Post aan de Menenpoort, 5 min wandelen">Next: The Last Post at the Menin Gate, 5 min walk</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Brouwerij+Kazematten+Ieper" class="button button-outline" target="_blank" data-nl="Open in Google Maps">Open in Google Maps</a>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Bar at the bottom of the screen, only on phone -->
+    <div class="sticky-bar">
+        <div class="sticky-info">
+            <p class="sticky-title" data-nl="Plek 3 van 3">Place 3 of 3</p>
+            <p class="sticky-text" data-nl="De Menenpoort ligt 5 min verder">The Menin Gate is 5 min away</p>
+        </div>
+        <a href="../index.html#last-post" class="button" data-nl="Volgende">Next place</a>
+    </div>
+
+    <!-- Footer at the bottom of the page -->
+    <footer class="site-footer">
+        <p class="footer-title">Hidden Ypres</p>
+        <p data-nl="Een studentenproject over verborgen WO I-plekken in Ieper, gemaakt voor Britse bezoekers.">A student project about hidden WWI places in Ypres, made for British visitors.</p>
+    </footer>
+
+    <!-- JavaScript, loaded last so the page shows first -->
+    <!-- language.js is always the last one, it starts everything -->
+    <script src="../js/menu.js"></script>
+    <script src="../js/visited.js"></script>
+    <script src="../js/audio.js"></script>
+    <script src="../js/then-and-now.js"></script>
+    <script src="../js/language.js"></script>
+</body>
+</html>
