@@ -363,7 +363,7 @@ button {
 .route-map {
     display: flex;
     flex-direction: column;
-    background: #151515;
+    background: #181818;      /* same colour as the map, so there are no dark blocks */
 }
 
 /* Left part with title, text and list */
@@ -624,7 +624,6 @@ button {
     width: 100%;
     aspect-ratio: 1100 / 715;  /* same shape as in the design */
     object-fit: cover;
-    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6);
 }
 
 /* ===== POP OUT PHOTO (Belfry tower) ===== */
@@ -646,7 +645,6 @@ button {
     left: 0;
     width: 100%;
     aspect-ratio: auto;        /* keep the real shape of the tower picture */
-    box-shadow: none;
     pointer-events: none;      /* clicks go through the tower */
 }
 
@@ -1036,12 +1034,6 @@ button {
     margin-left: 4px;
 }
 
-/* Photo of the Cloth Hall from above */
-.route-photo {
-    width: 100%;
-    margin-top: 32px;
-    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6);
-}
 
 /* ===== FOOTER (bottom of the page) ===== */
 

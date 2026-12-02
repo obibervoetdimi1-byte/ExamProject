@@ -79,7 +79,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="../index.html#last-post">
+                        <a href="#last-post">
                             <span class="stop-number stop-number-grey">4</span>
                             <span class="stop-text">
                                 <strong data-nl="Last Post aan de Menenpoort">Last Post at the Menin Gate</strong>
@@ -102,9 +102,6 @@
                     <a href="belfry.html" class="button" data-nl="Start de route">Start the route</a>
                     <a href="https://www.google.com/maps/dir/?api=1&origin=Grote+Markt+Ieper&destination=Menenpoort+Ieper&waypoints=Ramparts+Cemetery+Lille+Gate+Ieper%7CBrouwerij+Kazematten+Ieper&travelmode=walking" class="button button-outline" target="_blank" data-nl="Open in Google Maps">Open in Google Maps</a>
                 </div>
-
-                <!-- Photo of the Cloth Hall from above -->
-                <img class="route-photo" src="../images/route.webp" alt="The Cloth Hall and the Grote Markt of Ypres seen from above">
             </div>
 
             <!-- Map with the 3 places, the numbers are links -->
@@ -113,6 +110,26 @@
                 <a href="belfry.html" class="map-pin map-pin-belfry">1</a>
                 <a href="ramparts.html" class="map-pin map-pin-ramparts">2</a>
                 <a href="kazematten.html" class="map-pin map-pin-kazematten">3</a>
+            </div>
+
+        </section>
+
+        <!-- Last Post: end of the route at the Menin Gate -->
+        <section class="last-post" id="last-post">
+
+            <!-- Text on the left -->
+            <div class="last-post-text">
+                <p class="label" data-nl="Einde van de route">End of the route</p>
+                <h2 data-nl="De Last Post aan de Menenpoort">The Last Post at the Menin Gate</h2>
+                <p data-nl="Elke avond om 20 uur spelen klaroeners de Last Post onder de Menenpoort, zoals ze bijna elke avond doen sinds 1928. Sluit je wandeling hier af. Het is gratis en duurt ongeveer 15 minuten.">Every evening at 8pm buglers play the Last Post under the Menin Gate, as they have done almost every night since 1928. Finish your walk here. It is free and takes about 15 minutes.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Menin+Gate+Ypres" class="button" target="_blank" data-nl="Wandel naar de Menenpoort">Walk to the Menin Gate</a>
+            </div>
+
+            <!-- Time and countdown on the right -->
+            <div class="last-post-time">
+                <p class="tonight" data-nl="Vanavond">Tonight</p>
+                <p class="last-post-clock">20:00</p>
+                <p class="countdown" id="countdown">Starts in 2 h 15 min</p>
             </div>
 
         </section>
@@ -128,6 +145,7 @@
     <!-- JavaScript, loaded last so the page shows first -->
     <!-- language.js is always the last one, it starts everything -->
     <script src="../js/menu.js"></script>
+    <script src="../js/countdown.js"></script>
     <script src="../js/language.js"></script>
 </body>
 </html>
