@@ -926,7 +926,7 @@ button {
 
 /* Value in white */
 .info-value {
-    flex: 1;                  /* takes the rest of the row, so it does not jump to a new line */
+    max-width: calc(100% - 152px);   /* long text wraps next to the label, not below it */
     font-weight: 500;
 }
 
@@ -1037,10 +1037,10 @@ button {
 }
 
 /* Photo of the Cloth Hall from above */
-.route-photo img {
+.route-photo {
     width: 100%;
-    max-height: 520px;
-    object-fit: cover;
+    margin-top: 32px;
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6);
 }
 
 /* ===== FOOTER (bottom of the page) ===== */
