@@ -1157,6 +1157,9 @@ button {
     /* List and map next to each other */
     .route-map {
         flex-direction: row;
+        align-items: center;
+        padding-right: 60px;
+        background: var(--color-panel);
     }
 
     /* List takes a fixed width on the left */
@@ -1175,7 +1178,8 @@ button {
     /* Map takes the rest of the space */
     .map {
         flex: 1;
-        align-self: center;
+        border-radius: 12px;
+        overflow: hidden;         /* round corners on the map picture too */
     }
 
     /* Bigger pins on desktop */
