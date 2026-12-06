@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- basic pagge settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belfry tower | Hidden Ypres</title>
+
+    <!-- link to the stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="with-sticky-bar">
+
+    <!-- header with logo and menu -->
+    <header class="site-header">
+        <a href="../index.html" class="logo">Hidden Ypres</a>
+
+        <!-- menu button with 3 lines only visible on phone -->
+        <button class="menu-button">
+            <span class="menu-lines"><span></span><span></span><span></span></span>
+            <span class="menu-text" data-nl="Menu">Menu</span>
+        </button>
+
+        <!-- main menu -->
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html" data-nl="Home">Home</a></li>
+                <li><a href="route.html" data-nl="De route">The Route</a></li>
+                <li><a href="belfry.html" class="active" data-nl="Belfort">Belfry tower</a></li>
+                <li><a href="ramparts.html" data-nl="Ramparts Cemetery">Ramparts Cemetery</a></li>
+                <li><a href="kazematten.html" data-nl="De Kazematten">The Kazematten</a></li>
+            </ul>
+
+            <!-- langauge switch -->
+            <div class="language-switch">
+                <button class="active" data-lang="en">EN</button>
+                <button data-lang="nl">NL</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- top of the page text and photo -->
+        <section class="place-hero">
+
+            <!-- text on the left -->
+            <div class="place-text">
+                <h1 data-nl="Belfort">Belfry tower</h1>
+                <p class="place-subtitle" data-nl="231 treden naar het mooiste uitzicht over Ieper">231 steps to the best view of Ypres</p>
+                <p data-nl="De Lakenhalle en het belfort werden in de oorlog verwoest en tegen 1967 heropgebouwd. Van bovenaan kijk je over de stad en de velden waar ooit het front lag.">The Cloth Hall and its belfry were destroyed in the war and rebuilt by 1967. From the top you look over the city and the fields where the front line once was.</p>
+
+                <!-- audio player -->
+                <div class="audio-player">
+                    <audio src="../audio/belfry-tower.mp3"></audio>
+                    <button class="audio-button">
+                        <img src="../images/play.svg" alt="Play" class="play-icon">
+                        <img src="../images/pause.svg" alt="Pause" class="pause-icon">
+                    </button>
+                    <div class="audio-info">
+                        <p class="audio-label" data-nl="Luister hier">Listen here</p>
+                        <p class="audio-title" data-nl="De nacht dat de Lakenhalle brandde">The night the Cloth Hall burned</p>
+                        <div class="audio-bar"><div class="audio-progress"></div></div>
+                    </div>
+                    <span class="audio-time">0:00</span>
+                </div>
+                <!-- short help text below the player -->
+                <p class="audio-help" data-nl="Druk op play en luister terwijl je hier staat. Het verhaal duurt ongeveer 1 minuut.">Press play and listen while you stand here. The story takes about 1 minute.</p>
+                <p class="audio-note" data-nl="Verhaal gebaseerd op echte gebeurtenissen, stem gemaakt met AI">Story inspired by real events, voice made with AI</p>
+
+                <!-- read more and visited buton -->
+                <div class="place-actions">
+                    <a href="#more-info" class="button" data-nl="Lees meer">Read more</a>
+                    <button class="visited-toggle" data-place="belfry">
+                        <img src="../images/poppy.svg" alt="" class="poppy">
+                        <span class="visited-text">Mark as visited</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- foto with the tower that pops out of teh frame -->
+            <div class="place-photo photo-with-tower">
+                <img src="../images/belfry-main.webp" alt="The Cloth Hall and Belfry tower in Ypres at sunset" class="photo-main">
+                <img src="../images/belfry-tower.webp" alt="" class="photo-tower">
+            </div>
+
+        </section>
+
+        <!-- more info then and now story and practical info -->
+        <section class="more-info" id="more-info">
+
+            <!-- the story with the then and now slider next to it -->
+            <div class="info-block">
+                <div class="info-text">
+                    <h2 data-nl="Het verhaal">The story</h2>
+                    <p data-nl="Op 22 november 1914 zetten Duitse granaten de Lakenhalle in brand. Op het einde van de oorlog stonden alleen nog delen van de torenmuren recht.">On 22 November 1914 German shells set the Cloth Hall on fire. By the end of the war only parts of the tower walls were still standing.</p>
+                    <p data-nl="Na de oorlog wilden sommige mensen de ruïne bewaren als gedenkteken, maar de stad koos ervoor om alles opnieuw op te bouwen. Dat duurde tot 1967. Vandaag zit in de hal het In Flanders Fields Museum, en de toren telt 231 treden tot bovenaan.">After the war some people wanted to keep the ruins as a memorial, but the town chose to rebuild it. The work took until 1967. Today the hall holds the In Flanders Fields Museum, and the tower has 231 steps to the top.</p>
+                </div>
+
+                <!-- then and now slider -->
+                <div class="compare">
+                    <img src="../images/belfry-then.webp" alt="The Cloth Hall burning during the war" class="compare-then black-and-white">
+                    <img src="../images/belfry-main.webp" alt="The Cloth Hall and Belfry tower in Ypres at sunset today" class="compare-now">
+                    <div class="compare-line"></div>
+                    <span class="compare-label compare-label-then" data-nl="1914">1914</span>
+                    <span class="compare-label compare-label-now" data-nl="Vandaag">Today</span>
+                    <input type="range" class="compare-slider" min="0" max="100" value="50">
+                </div>
+            </div>
+
+            <!-- old photo and practical info -->
+            <div class="info-block">
+                <!-- old photo of the Cloth Hall -->
+                <figure class="old-photo">
+                    <img src="../images/belfry-old-ruins.webp" alt="The Cloth Hall in ruins during the First World War">
+                    <figcaption data-nl="De Lakenhalle in puin tijdens de Eerste Wereldoorlog">The Cloth Hall in ruins during the First World War</figcaption>
+                </figure>
+
+                <div class="info-text">
+                    <h2 data-nl="Meer info">More info</h2>
+                    <div class="info-list">
+                        <div class="info-row">
+                            <p class="info-name" data-nl="Openingsuren">Opening hours</p>
+                            <p class="info-value" data-nl="10:00 tot 17:30">10:00 to 17:30</p>
+                            <span class="open-label" data-open="10:00" data-close="17:30"></span>
+                        </div>
+                        <div class="info-row">
+                            <p class="info-name" data-nl="Prijs">Price</p>
+                            <p class="info-value" data-nl="Ticket van het In Flanders Fields Museum">Ticket of the In Flanders Fields Museum</p>
+                        </div>
+                        <div class="info-row">
+                            <p class="info-name" data-nl="Trappen en paden">Stairs and paths</p>
+                            <p class="info-value" data-nl="231 treden, geen lift">231 steps, no lift</p>
+                        </div>
+                        <div class="info-row">
+                            <p class="info-name" data-nl="Toiletten">Toilets nearby</p>
+                            <p class="info-value" data-nl="In het museum">Inside the museum</p>
+                        </div>
+                    </div>
+
+                    <p class="tip" data-nl="Tip: ga vroeg in de ochtend, dan is het nog rustig.">Tip: go early in the morning when it is still quiet.</p>
+
+                    <!-- buttons -->
+                    <div class="button-row">
+                        <a href="route.html" class="button button-outline" data-nl="Route">Route</a>
+                        <a href="ramparts.html" class="button" data-nl="Volgende: Ramparts Cemetery, 10 min wandelen">Next: Ramparts Cemetery, 10 min walk</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Lakenhalle+Ieper" class="button button-outline" target="_blank" data-nl="Open in Google Maps">Open in Google Maps</a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- bar at the bottom of the screen only on phon -->
+    <div class="sticky-bar">
+        <div class="sticky-info">
+            <p class="sticky-title" data-nl="Plek 1 van 3">Place 1 of 3</p>
+            <p class="sticky-text" data-nl="Ramparts Cemetery ligt 10 min verder">Ramparts Cemetery is 10 min away</p>
+        </div>
+        <a href="ramparts.html" class="button" data-nl="Volgende">Next place</a>
+    </div>
+
+    <!-- footer at the bottom of the page -->
+    <footer class="site-footer">
+        <p class="footer-title">Hidden Ypres</p>
+        <p data-nl="Een studentenproject over verborgen WO I-plekken in Ieper, gemaakt voor Britse bezoekers.">A student project about hidden WWI places in Ypres, made for British visitors.</p>
+    </footer>
+
+    <!-- JavaScript loaded last so the page shows first -->
+    <!-- language js is always teh last one it starts everything -->
+    <script src="../js/menu.js"></script>
+    <script src="../js/open-now.js"></script>
+    <script src="../js/visited.js"></script>
+    <script src="../js/audio.js"></script>
+    <script src="../js/then-and-now.js"></script>
+    <script src="../js/language.js"></script>
+</body>
+</html>

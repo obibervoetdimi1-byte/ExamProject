@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- basic page settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidden Ypres</title>
+
+    <!-- link to the stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- header with logo and menu -->
+    <header class="site-header">
+        <a href="index.html" class="logo">Hidden Ypres</a>
+
+        <!-- menu button with 3 lines and teh word Menu only visable on phone -->
+        <button class="menu-button">
+            <span class="menu-lines"><span></span><span></span><span></span></span>
+            <span class="menu-text" data-nl="Menu">Menu</span>
+        </button>
+
+        <!-- main menu -->
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html" class="active" data-nl="Home">Home</a></li>
+                <li><a href="html/route.html" data-nl="De route">The Route</a></li>
+                <li><a href="html/belfry.html" data-nl="Belfort">Belfry tower</a></li>
+                <li><a href="html/ramparts.html" data-nl="Ramparts Cemetery">Ramparts Cemetery</a></li>
+                <li><a href="html/kazematten.html" data-nl="De Kazematten">The Kazematten</a></li>
+            </ul>
+
+            <!-- language switch -->
+            <div class="language-switch">
+                <button class="active" data-lang="en">EN</button>
+                <button data-lang="nl">NL</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- big block at the top with a black and white photo -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Hidden Ypres</h1>
+                <p class="hero-subtitle" data-nl="Verborgen WO I-plekken voorbij de Menenpoort">Hidden WWI places beyond the Menin Gate</p>
+                <p data-nl="De meeste bezoekers zien de Menenpoort en vertrekken weer. Wandel met ons naar drie stille plekken met een echt WO I-verhaal, allemaal op wandelafstand.">Most visitors see the Menin Gate and leave. Walk with us to three quiet places with a real WWI story, all within walking distance.</p>
+                <a href="#hidden-places" class="button" data-nl="Lees meer">Read more</a>
+            </div>
+        </section>
+
+        <!-- hidden places the 3 cards -->
+        <section class="places" id="hidden-places">
+            <h2 data-nl="De verborgen plekken">The hidden places</h2>
+
+            <div class="card-grid">
+
+                <!-- card 1 Belfry tower -->
+                <article class="card">
+                    <div class="card-image">
+                        <img src="images/belfry-card.webp" alt="The Cloth Hall and Belfry tower in Ypres at sunset" class="card-photo">
+                        <span class="card-number">01</span>
+                        <span class="visited-badge" data-place="belfry">
+                        <img src="images/poppy.svg" alt="" class="poppy">
+                            <span class="visited-text">Not yet</span>
+                        </span>
+                    </div>
+                    <h3 data-nl="Belfort">Belfry tower</h3>
+                    <p data-nl="Beklim 231 treden voor een uitzicht over het oude front.">Climb 231 steps for a view over the old front line.</p>
+                    <a href="html/belfry.html" class="button" data-nl="Lees meer">Read more</a>
+                </article>
+
+                <!-- card 2 Ramparts Cemetery -->
+                <article class="card">
+                    <div class="card-image">
+                        <img src="images/ramparts-card.webp" alt="Ramparts Cemetery next to the water of the moat" class="card-photo black-and-white">
+                        <span class="card-number">02</span>
+                        <span class="visited-badge" data-place="ramparts">
+                        <img src="images/poppy.svg" alt="" class="poppy">
+                            <span class="visited-text">Not yet</span>
+                        </span>
+                    </div>
+                    <h3 data-nl="Ramparts Cemetery">Ramparts Cemetery</h3>
+                    <p data-nl="De enige oorlogsbegraafplaats binnen de oude stadswallen.">The only war cemetery inside the old city walls.</p>
+                    <a href="html/ramparts.html" class="button" data-nl="Lees meer">Read more</a>
+                </article>
+
+                <!-- card 3 The Kazematten -->
+                <article class="card">
+                    <div class="card-image">
+                        <img src="images/kazematten-card.webp" alt="The wooden doors of the Kazematten in the old city walls" class="card-photo black-and-white">
+                        <span class="card-number">03</span>
+                        <span class="visited-badge" data-place="kazematten">
+                        <img src="images/poppy.svg" alt="" class="poppy">
+                            <span class="visited-text">Not yet</span>
+                        </span>
+                    </div>
+                    <h3 data-nl="De Kazematten">The Kazematten</h3>
+                    <p data-nl="Oude legergewelven waar de Wipers Times gedrukt werd, nu een brouwerij.">Old army vaults where the Wipers Times was printed, now a brewery.</p>
+                    <a href="html/kazematten.html" class="button" data-nl="Lees meer">Read more</a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- route map list on the left map on the right -->
+        <section class="route-map" id="route">
+
+            <!-- list with the 3 places -->
+            <div class="route-list">
+                <h2 data-nl="Eén wandeling, drie verborgen plekken">One walk, three hidden places</h2>
+                <p data-nl="3,4 km over de oude stadswallen. Ongeveer een uur. De wandeling eindigt aan de Menenpoort, net op tijd voor de Last Post.">3.4 km over the old city walls. About one hour. The walk ends at the Menin Gate, just in time for the Last Post.</p>
+
+                <ol class="route-stops">
+                    <li>
+                        <a href="html/belfry.html">
+                            <span class="stop-number">1</span>
+                            <span class="stop-text">
+                                <strong data-nl="Belfort">Belfry tower</strong>
+                                <span data-nl="Beklim 231 treden">Climb 231 steps</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="html/ramparts.html">
+                            <span class="stop-number">2</span>
+                            <span class="stop-text">
+                                <strong data-nl="Ramparts Cemetery">Ramparts Cemetery</strong>
+                                <span data-nl="Graven op de oude wallen">Graves on the old walls</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="html/kazematten.html">
+                            <span class="stop-number">3</span>
+                            <span class="stop-text">
+                                <strong data-nl="De Kazematten">The Kazematten</strong>
+                                <span data-nl="Gewelven van de Wipers Times">Vaults of the Wipers Times</span>
+                            </span>
+                        </a>
+                    </li>
+                </ol>
+
+                <a href="html/route.html" class="button" data-nl="Start de route">Start the route</a>
+            </div>
+
+            <!-- map with the 3 places the numers are links -->
+            <div class="map">
+                <img src="images/map.webp" alt="Map of the walk through Ypres">
+                <a href="html/belfry.html" class="map-pin map-pin-belfry">1</a>
+                <a href="html/ramparts.html" class="map-pin map-pin-ramparts">2</a>
+                <a href="html/kazematten.html" class="map-pin map-pin-kazematten">3</a>
+            </div>
+
+        </section>
+
+        <!-- Last Post end of the route at teh Menin Gate -->
+        <section class="last-post" id="last-post">
+
+            <!-- text on the left -->
+            <div class="last-post-text">
+                <p class="label" data-nl="Einde van de route">End of the route</p>
+                <h2 data-nl="De Last Post aan de Menenpoort">The Last Post at the Menin Gate</h2>
+                <p data-nl="Elke avond om 20 uur spelen klaroeners de Last Post onder de Menenpoort, zoals ze bijna elke avond doen sinds 1928. Sluit je wandeling hier af. Het is gratis en duurt ongeveer 15 minuten.">Every evening at 8pm buglers play the Last Post under the Menin Gate, as they have done almost every night since 1928. Finish your walk here. It is free and takes about 15 minutes.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Menin+Gate+Ypres" class="button" target="_blank" data-nl="Wandel naar de Menenpoort">Walk to the Menin Gate</a>
+            </div>
+
+            <!-- time and countdown on the right -->
+            <div class="last-post-time">
+                <p class="tonight" data-nl="Vanavond">Tonight</p>
+                <p class="last-post-clock">20:00</p>
+                <p class="countdown"><span id="countdown-label">Starts in</span> <span class="countdown-clock" id="countdown">00:00:00</span></p>
+            </div>
+
+        </section>
+
+    </main>
+
+    
+    <footer class="site-footer">
+        <p class="footer-title">Hidden Ypres</p>
+        <p data-nl="Een studentenproject over verborgen WO I-plekken in Ieper, gemaakt voor Britse bezoekers.">A student project about hidden WWI places in Ypres, made for British visitors.</p>
+    </footer>
+
+    <!-- language js is always the last one it starts everything -->
+    <script src="js/menu.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/visited.js"></script>
+    <script src="js/language.js"></script>
+</body>
+</html>

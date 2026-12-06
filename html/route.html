@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- basic page settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Route | Hidden Ypres</title>
+
+    <!-- link to the stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <!-- header with logo and menu -->
+    <header class="site-header">
+        <a href="../index.html" class="logo">Hidden Ypres</a>
+
+        <!-- menu button with 3 lines only visible on phone -->
+        <button class="menu-button">
+            <span class="menu-lines"><span></span><span></span><span></span></span>
+            <span class="menu-text" data-nl="Menu">Menu</span>
+        </button>
+
+        <!-- main menu -->
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html" data-nl="Home">Home</a></li>
+                <li><a href="route.html" class="active" data-nl="De route">The Route</a></li>
+                <li><a href="belfry.html" data-nl="Belfort">Belfry tower</a></li>
+                <li><a href="ramparts.html" data-nl="Ramparts Cemetery">Ramparts Cemetery</a></li>
+                <li><a href="kazematten.html" data-nl="De Kazematten">The Kazematten</a></li>
+            </ul>
+
+            <!-- langauge switch -->
+            <div class="language-switch">
+                <button class="active" data-lang="en">EN</button>
+                <button data-lang="nl">NL</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- route text and list on teh left map on the right -->
+        <section class="route-map route-page">
+
+            <!-- text and list -->
+            <div class="route-list">
+                <h1 data-nl="De route">The Route</h1>
+                <p data-nl="3 verborgen plekken op één wandeling over de stadswallen.">3 hidden places on one walk over the city walls.</p>
+
+                <ol class="route-stops">
+                    <li>
+                        <a href="belfry.html">
+                            <span class="stop-number">1</span>
+                            <span class="stop-text">
+                                <strong data-nl="Belfort">Belfry tower</strong>
+                                <span data-nl="Beklim 231 treden">Climb 231 steps</span>
+                                <span class="stop-distance" data-lat="50.8510" data-lng="2.8852"></span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="ramparts.html">
+                            <span class="stop-number">2</span>
+                            <span class="stop-text">
+                                <strong data-nl="Ramparts Cemetery">Ramparts Cemetery</strong>
+                                <span data-nl="Graven op de oude wallen">Graves on the old walls</span>
+                                <span class="stop-distance" data-lat="50.8448" data-lng="2.8893"></span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="kazematten.html">
+                            <span class="stop-number">3</span>
+                            <span class="stop-text">
+                                <strong data-nl="De Kazematten">The Kazematten</strong>
+                                <span data-nl="Gewelven van de Wipers Times">Vaults of the Wipers Times</span>
+                                <span class="stop-distance" data-lat="50.8471" data-lng="2.8918"></span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#last-post">
+                            <span class="stop-number stop-number-grey">4</span>
+                            <span class="stop-text">
+                                <strong data-nl="Last Post aan de Menenpoort">Last Post at the Menin Gate</strong>
+                                <span data-nl="Elke avond om 20 uur">Every evening at 8pm</span>
+                                <span class="stop-distance" data-lat="50.8523" data-lng="2.8916"></span>
+                            </span>
+                        </a>
+                    </li>
+                </ol>
+
+                <!-- distance and time -->
+                <div class="route-facts">
+                    <p><span data-nl="Afstand">Distance</span> <strong>3.4 km</strong></p>
+                    <p><span data-nl="Wandeltijd">Walking time</span> <strong data-nl="ongeveer 1 uur">about 1 hour</strong></p>
+                </div>
+
+                <p data-nl="Start op de Grote Markt, beklim het Belfort, volg dan de oude stadswallen zuidwaarts naar de Rijselpoort en daarna naar de Kazematten. Sluit af aan de Menenpoort.">Start at the Grote Markt, climb the Belfry, then follow the old city walls south to the Lille Gate and on to the Kazematten. Finish at the Menin Gate.</p>
+
+                <!-- butons -->
+                <div class="button-row">
+                    <a href="belfry.html" class="button" data-nl="Start de route">Start the route</a>
+                    <a href="https://www.google.com/maps/dir/?api=1&origin=Grote+Markt+Ieper&destination=Menenpoort+Ieper&waypoints=Ramparts+Cemetery+Lille+Gate+Ieper%7CBrouwerij+Kazematten+Ieper&travelmode=walking" class="button button-outline" target="_blank" data-nl="Open in Google Maps">Open in Google Maps</a>
+                </div>
+
+                <!-- how far am I uses the location of the phon -->
+                <div class="distance">
+                    <button class="button button-outline distance-button" data-nl="Hoe ver ben ik?">How far am I?</button>
+                    <p class="distance-message"></p>
+                </div>
+            </div>
+
+            <!-- map with the 3 places the numbers are links -->
+            <div class="map">
+                <img src="../images/map.webp" alt="Map of the walk through Ypres">
+                <a href="belfry.html" class="map-pin map-pin-belfry">1</a>
+                <a href="ramparts.html" class="map-pin map-pin-ramparts">2</a>
+                <a href="kazematten.html" class="map-pin map-pin-kazematten">3</a>
+            </div>
+
+        </section>
+
+        <!-- Last Post end of the route at the Menin Gate -->
+        <section class="last-post" id="last-post">
+
+            <!-- text on the left -->
+            <div class="last-post-text">
+                <p class="label" data-nl="Einde van de route">End of the route</p>
+                <h2 data-nl="De Last Post aan de Menenpoort">The Last Post at the Menin Gate</h2>
+                <p data-nl="Elke avond om 20 uur spelen klaroeners de Last Post onder de Menenpoort, zoals ze bijna elke avond doen sinds 1928. Sluit je wandeling hier af. Het is gratis en duurt ongeveer 15 minuten.">Every evening at 8pm buglers play the Last Post under the Menin Gate, as they have done almost every night since 1928. Finish your walk here. It is free and takes about 15 minutes.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Menin+Gate+Ypres" class="button" target="_blank" data-nl="Wandel naar de Menenpoort">Walk to the Menin Gate</a>
+            </div>
+
+            <!-- time and countdown on teh right -->
+            <div class="last-post-time">
+                <p class="tonight" data-nl="Vanavond">Tonight</p>
+                <p class="last-post-clock">20:00</p>
+                <p class="countdown"><span id="countdown-label">Starts in</span> <span class="countdown-clock" id="countdown">00:00:00</span></p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- footer at the bottom of the page -->
+    <footer class="site-footer">
+        <p class="footer-title">Hidden Ypres</p>
+        <p data-nl="Een studentenproject over verborgen WO I-plekken in Ieper, gemaakt voor Britse bezoekers.">A student project about hidden WWI places in Ypres, made for British visitors.</p>
+    </footer>
+
+    <!-- JavaScript loaded last so the page shows first -->
+    <!-- language js is always the last one it starts everything -->
+    <script src="../js/menu.js"></script>
+    <script src="../js/countdown.js"></script>
+    <script src="../js/distance.js"></script>
+    <script src="../js/language.js"></script>
+</body>
+</html>

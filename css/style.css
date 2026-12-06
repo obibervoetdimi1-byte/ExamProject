@@ -1,0 +1,1410 @@
+/*
+   ==================================================
+   STYLE CSS Hidden Ypres
+   mobile first the normal styles are for phon
+   teh desktop styles are at the bottom section 17
+   CONTENTS
+   0 Fonts variables and basics
+   1 HEADER top bar with logo and menu
+   2 HERO big block at the top with foto
+   3 HIDDEN PLACES the 3 cards
+   4 ROUTE MAP list and map
+   5 LAST POST end of the route
+   6 EXTRA BUTTONS
+   7 PLACE PAGE TOP text and photo
+   8 POP OUT PHOTO Belfry tower
+   9 AUDIO PLAYER
+   10 VISITED BUTTON
+   11 MORE INFO story slider old photo and info
+   12 THEN AND NOW SLIDER
+   13 INFO LIST
+   14 STICKY BAR bottom of the screen on phone
+   15 ROUTE PAGE
+   16 FOOTER bottom of the page
+   17 DESKTOP from 900 pixels wide
+   ==================================================
+*/
+
+/* ===== 0 FONTS VARIABLES AND BASICS ===== */
+
+/* load the fonts Inter and Anton from Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap");
+
+/* variables all colours and fixed sizes in one place */
+:root {
+    --color-bg: #111111;      /* backround almost black */
+    --color-panel: #1b1b1b;   /* slightly lighter for blocks and footer */
+    --color-card: #1e1e1e;    /* cards */
+    --color-line: #2e2e2e;    /* thin lines */
+    --color-text: #f2f2f2;    /* normal text almost white */
+    --color-soft: #cfcfcf;    /* softer txt */
+    --color-grey: #a0a0a0;    /* grey text */
+    --color-red: #d7261e;     /* poppy red accent colour */
+    --font-main: "Inter", Arial, sans-serif;   /* normal text */
+    --font-big: "Anton", Impact, sans-serif;   /* big numbers */
+    --space: 20px;            /* space left and right on phone */
+    --max-width: 1280px;      /* max widht of the content */
+}
+
+/* reset remove teh default spacing of the browser */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;   /* padding counts inside the width */
+    margin: 0;
+    padding: 0;
+}
+
+/* smooth scrolling when you click a link to a part of the pagge */
+html {
+    scroll-behavior: smooth;
+}
+
+/* base of the whole page */
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-size: 17px;
+    line-height: 1.6;         /* space between lines */
+}
+
+/* images never wider than their box */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* links without blue colour and underline */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* lists without bullets */
+ul {
+    list-style: none;
+}
+
+/* butons without the default browser style */
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;          /* hand cursor on hover */
+}
+
+/* red button for example Read more */
+.button {
+    display: inline-block;
+    background: var(--color-red);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 22px;
+    transition: background 0.2s;   /* colour changes smoothly */
+}
+
+/* red button a bit darker on hover */
+.button:hover {
+    background: #b51f18;
+}
+
+/* ===== 1 HEADER top bar with logo and menu ===== */
+
+/* bar at the top that stays when you scroll */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;             /* always on top of the rest */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;   /* logo left menu right */
+    padding: 16px var(--space);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+}
+
+/* logo Hidden Ypres in red */
+.logo {
+    color: var(--color-red);
+    font-weight: 600;
+    font-size: 20px;
+}
+
+/* menu buton with 3 lines and the word Menu only on phon */
+.menu-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border: 1px solid var(--color-line);
+    border-radius: 20px;
+}
+
+/* box for teh 3 lines */
+.menu-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* the word Menu */
+.menu-text {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* the 3 lines */
+.menu-lines span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--color-text);
+}
+
+/* menu on phone hidden opens below the header */
+.main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;                /* right below the header */
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px var(--space) 32px;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+}
+
+/* menu visable when JavaScript adds the class open */
+.main-nav.open {
+    display: flex;
+}
+
+/* links below each other on phone */
+.main-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* links in the menu */
+.main-nav a {
+    font-size: 20px;
+}
+
+/* link red on hover and on the page you are on */
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--color-red);
+}
+
+/* langauge switch EN NL with a round border */
+.language-switch {
+    display: flex;
+    gap: 10px;
+    align-self: flex-start;
+    padding: 6px 12px;
+    border: 1px solid #4a4a4a;
+    border-radius: 20px;
+}
+
+/* language buttons in grey */
+.language-switch button {
+    font-size: 13px;
+    color: var(--color-grey);
+}
+
+/* chosen language in red */
+.language-switch button.active {
+    color: var(--color-red);
+    font-weight: 700;
+}
+
+/* ===== 2 HERO big block at the top with foto ===== */
+
+/* block that holds teh photo and the text */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;    /* text at the bottom on phon */
+    min-height: 80vh;         /* 80 percent of the screen heigth */
+    overflow: hidden;
+}
+
+/* background photo in black and white */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;                 /* top right bottom and left on 0 */
+    background: url("../images/hero.webp") center / cover no-repeat;
+    filter: grayscale(1) contrast(1.2);
+}
+
+/* dark gradient over the foto so the text is readable */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(17, 17, 17, 0.3), rgba(17, 17, 17, 0.95));
+}
+
+/* text in the hero on top of the photo and gradient */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;           /* centered on the screen */
+    padding: 48px var(--space);
+}
+
+/* big title with red underline */
+.hero h1 {
+    font-size: 42px;
+    line-height: 1.1;
+    text-decoration: underline;
+    text-decoration-color: var(--color-red);
+    text-decoration-thickness: 5px;
+    text-underline-offset: 8px;   /* space betwen text and line */
+}
+
+/* subtitle below teh big title */
+.hero-subtitle {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-soft);
+}
+
+/* normal text in the hero not too wide */
+.hero-content p {
+    max-width: 640px;
+    color: var(--color-soft);
+}
+
+/* ===== 3 HIDDEN PLACES the 3 cards ===== */
+
+/* section with space around it */
+.places {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 48px var(--space);
+}
+
+/* title of the section */
+.places h2 {
+    font-size: 26px;
+    margin-bottom: 24px;
+}
+
+/* cards below each other on phone */
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;   /* 1 column */
+    gap: 20px;
+}
+
+/* one card */
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: var(--color-card);
+}
+
+/* box around the photo so the number and badge can sit on top */
+.card-image {
+    position: relative;
+}
+
+/* foto in the card always the same size */
+.card-photo {
+    width: 100%;
+    aspect-ratio: 16 / 10;    /* same shape for every photo */
+    object-fit: cover;
+}
+
+/* black and white photo */
+.black-and-white {
+    filter: grayscale(1) contrast(1.15);
+}
+
+/* big red numer on the foto */
+.card-number {
+    position: absolute;
+    left: 12px;
+    bottom: -6px;
+    font-family: var(--font-big);
+    font-size: 56px;
+    line-height: 1;
+    color: var(--color-red);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* smal label Visited or Not yet in teh top right corner */
+.visited-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 8px;
+    background: rgba(17, 17, 17, 0.85);
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #c0c0c0;
+}
+
+/* poppy icon grey when not visited */
+.poppy {
+    width: 16px;
+    height: 16px;
+    filter: grayscale(1) brightness(1.8);   /* red poppy becomes light grey */
+}
+
+/* poppy red when the place is visited */
+.visited-badge.is-visited .poppy {
+    filter: none;
+    opacity: 1;
+}
+
+/* txt white when the place is visited */
+.visited-badge.is-visited {
+    color: #ffffff;
+}
+
+/* title of the card */
+.card h3 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+/* text of the card */
+.card p {
+    color: var(--color-grey);
+    font-size: 15px;
+}
+
+/* button always at the bottom of the card */
+.card .button {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+/* ===== 4 ROUTE MAP list and map ===== */
+
+/* section below each other on phone */
+.route-map {
+    display: flex;
+    flex-direction: column;
+    background: #181818;      /* same colour as the map so there are no dark blocks */
+}
+
+/* left part with title text and list */
+.route-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 40px var(--space);
+}
+
+/* title of the route block */
+.route-list h2 {
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+/* text below teh title */
+.route-list > p {
+    color: var(--color-grey);
+    font-size: 15px;
+}
+
+/* list of stops without numbers from the browser */
+.route-stops {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    margin: 8px 0;
+}
+
+/* one stop number and text next to each other */
+.route-stops a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+/* stop a bit lighter on hover */
+.route-stops a:hover {
+    background: #222222;
+}
+
+/* red circle with the numer */
+.stop-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;           /* circle never gets squeezed */
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-red);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* name and short text below each other */
+.stop-text {
+    display: flex;
+    flex-direction: column;
+}
+
+/* name of the stop */
+.stop-text strong {
+    font-weight: 600;
+}
+
+/* short text below the name */
+.stop-text span {
+    color: var(--color-grey);
+    font-size: 13px;
+}
+
+/* box around the map */
+.map {
+    position: relative;       /* so the pins can be placed on top */
+    background: #181818;
+}
+
+/* map image fills the box */
+.map img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* red round number on the map it is a link */
+.map-pin {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;  /* middle of teh pin on the right spot */
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: var(--color-red);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 24px;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* darker red when you hover */
+.map-pin:hover {
+    background: #a81c16;
+}
+
+/* place of each pin on the map */
+.map-pin-belfry { left: 50%; top: 47%; }
+.map-pin-ramparts { left: 68%; top: 78%; }
+.map-pin-kazematten { left: 79.4%; top: 63.2%; }
+
+/* ===== 5 LAST POST end of the route ===== */
+
+/* section below each other on phon */
+.last-post {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 48px var(--space);
+    background: #0b0b0b;
+}
+
+/* text part */
+.last-post-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    max-width: 600px;
+}
+
+/* small red label above the title */
+.last-post .label {
+    color: var(--color-red);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* title */
+.last-post h2 {
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+/* normal text in grey */
+.last-post-text > p:not(.label) {
+    color: var(--color-grey);
+}
+
+/* part with the time big time left small txts right on phone */
+.last-post-time {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    align-items: center;
+}
+
+/* smal grey word Tonight */
+.tonight {
+    grid-column: 2;
+    align-self: end;
+    color: var(--color-grey);
+    font-weight: 500;
+}
+
+/* big red time */
+.last-post-clock {
+    grid-column: 1;
+    grid-row: 1 / 3;           /* takes 2 rows on the left */
+    font-family: var(--font-big);
+    font-size: 72px;
+    line-height: 1;
+    color: var(--color-red);
+}
+
+/* countdown text below the time */
+.countdown {
+    grid-column: 2;
+    align-self: start;
+    font-weight: 500;
+}
+
+/* clock that counts down evry second */
+.countdown-clock {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;   /* numbers keep the same width so nothing jumps */
+}
+
+/* ===== 6 EXTRA BUTTONS ===== */
+
+/* buton with only a red border */
+.button-outline {
+    background: transparent;
+    border: 2px solid var(--color-red);
+    padding: 10px 20px;
+}
+
+/* outline button filled on hover */
+.button-outline:hover {
+    background: var(--color-red);
+}
+
+/* row of buttons that wraps to a new line when needed */
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ===== 7 PLACE PAGE TOP text and photo ===== */
+
+/* text and photo below each other on phone */
+.place-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 40px var(--space) 56px;
+}
+
+/* text part */
+.place-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+/* big title */
+.place-text h1 {
+    font-size: 38px;
+    line-height: 1.1;
+}
+
+/* subtitle in grey */
+.place-subtitle {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--color-grey);
+}
+
+/* normal text */
+.place-text > p {
+    color: var(--color-soft);
+}
+
+/* foto on top of teh text on phon */
+.place-photo {
+    order: -1;
+}
+
+/* photo box */
+.place-photo img {
+    width: 100%;
+    aspect-ratio: 1100 / 715;  /* same shape as in the design */
+    object-fit: cover;
+}
+
+/* ===== 8 POP OUT PHOTO Belfry tower ===== */
+
+/* box for the photo and the tower */
+.photo-with-tower {
+    position: relative;
+}
+
+/* foto starts lower so the tower has space above it */
+.photo-with-tower .photo-main {
+    margin-top: 30%;           /* the tower sticks out this far */
+}
+
+/* tower picture on top of the photo */
+.photo-with-tower .photo-tower {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: auto;        /* keep the real shape of the tower picture */
+    pointer-events: none;      /* clicks go through teh tower */
+}
+
+/* ===== 9 AUDIO PLAYER ===== */
+
+/* round box with play buton title and time */
+.audio-player {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 500px;
+    padding: 12px 20px 12px 12px;
+    background: var(--color-card);
+    border: 2px solid var(--color-red);   /* red border so you see it */
+    border-radius: 44px;
+}
+
+/* red round play button */
+.audio-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--color-red);
+}
+
+/* size of the play and pause icon */
+.play-icon,
+.pause-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* pause icon hidden at the start */
+.audio-button .pause-icon {
+    display: none;
+}
+
+/* when playing hide play show pause */
+.audio-player.playing .play-icon {
+    display: none;
+}
+
+.audio-player.playing .pause-icon {
+    display: block;
+}
+
+/* title and bar below each other */
+.audio-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* small red text Listen here */
+.audio-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-red);
+}
+
+/* title of the story */
+.audio-title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* grey bar */
+.audio-bar {
+    height: 6px;
+    margin-top: 8px;
+    cursor: pointer;          /* hand when you can click on the bar */
+    background: #4a4a4a;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+/* red part of the bar that grows while playing */
+.audio-progress {
+    width: 0%;
+    height: 100%;
+    background: var(--color-red);
+}
+
+/* time on the right */
+.audio-time {
+    font-size: 12px;
+    color: var(--color-grey);
+    font-variant-numeric: tabular-nums;   /* numers do not jump */
+}
+
+/* help text below the player */
+.audio-help {
+    font-size: 14px;
+    color: var(--color-soft);
+    margin-top: -4px;
+}
+
+/* small note below the help txt */
+.audio-note {
+    font-size: 12px;
+    color: #7a7a7a;
+    margin-top: -8px;
+}
+
+/* ===== 10 VISITED BUTTON ===== */
+
+/* read more and visited next to each other */
+.place-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* poppy button Mark as visited */
+.visited-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-grey);
+}
+
+/* bigger poppy in teh buton */
+.visited-toggle .poppy {
+    width: 20px;
+    height: 20px;
+}
+
+/* visited red poppy and red text */
+.visited-toggle.is-visited {
+    color: var(--color-red);
+}
+
+.visited-toggle.is-visited .poppy {
+    filter: none;
+    opacity: 1;
+}
+
+/* ===== 11 MORE INFO story slider old photo and info ===== */
+
+/* whole part below the top of the page */
+.more-info {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding: 48px var(--space);
+    background: var(--color-panel);
+}
+
+/* one block text with a foto Below each other on phone */
+.info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* text part of a block */
+.info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* titles The story and More info */
+.info-text h2 {
+    font-size: 26px;
+}
+
+/* story text */
+.info-text > p {
+    color: var(--color-soft);
+}
+
+/* buttons full widht on phone */
+.more-info .button-row .button {
+    width: 100%;
+    text-align: center;
+}
+
+/* old photo same shape as the slider */
+.old-photo img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+/* smal text below the old photo */
+.old-photo figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--color-grey);
+}
+
+/* ===== 12 THEN AND NOW SLIDER ===== */
+
+/* box that holds both fotos */
+.compare {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    --position: 50%;           /* where the line is changed by JavaScript */
+}
+
+/* both photos fill the box */
+.compare img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* new photo only shows on the right side of the line */
+.compare-now {
+    clip-path: inset(0 0 0 var(--position));
+}
+
+/* white line in teh middle */
+.compare-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--position);
+    width: 3px;
+    margin-left: -1.5px;
+    background: #ffffff;
+    pointer-events: none;
+}
+
+/* red round handle on the line */
+.compare-line::after {
+    content: "< >";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--color-red);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* labels Then and Today */
+.compare-label {
+    position: absolute;
+    top: 12px;
+    padding: 2px 8px;
+    background: rgba(17, 17, 17, 0.7);
+    font-size: 13px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.compare-label-then {
+    left: 12px;
+}
+
+.compare-label-now {
+    right: 12px;
+}
+
+/* invisible slider on top of everything that you drag */
+.compare-slider {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;         /* left right arrow cursor */
+}
+
+/* ===== 13 INFO LIST ===== */
+
+/* list of practical info */
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* one row label value and maybe the open label */
+.info-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    font-size: 15px;
+}
+
+/* label in grey */
+.info-name {
+    color: var(--color-grey);
+    min-width: 140px;
+}
+
+/* value in white */
+.info-value {
+    max-width: calc(100% - 152px);   /* long text wraps next to the label not below it */
+    font-weight: 500;
+}
+
+/* green or red label Open now or Closed now */
+.open-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* small dot in front of the text */
+.open-label::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;  /* same colour as the text */
+}
+
+/* hidden until JavaScript fills it */
+.open-label:empty {
+    display: none;
+}
+
+/* green when open */
+.open-label.is-open {
+    background: #14301c;
+    color: #3ddc6a;
+}
+
+/* red when closed */
+.open-label.is-closed {
+    background: #3a1414;
+    color: #ff4d4d;
+}
+
+/* tip txt */
+.tip {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-soft);
+}
+
+/* ===== 14 STICKY BAR bottom of the screen on phon ===== */
+
+/* bar fixed to the bottom of the screen */
+.sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-line);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* place number */
+.sticky-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* small text below */
+.sticky-text {
+    font-size: 12px;
+    color: var(--color-grey);
+}
+
+/* extra space at teh bottom so the bar does not cover the footer */
+.with-sticky-bar {
+    padding-bottom: 76px;
+}
+
+/* ===== 15 ROUTE PAGE ===== */
+
+/* button How far am I and the message below it */
+.distance {
+    margin-top: 16px;
+}
+
+.distance-message {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--color-soft);
+}
+
+/* distance next to each stop in red */
+.stop-text .stop-distance {
+    color: var(--color-red);
+    font-weight: 600;
+}
+
+/* hide it while it is empty */
+.stop-distance:empty {
+    display: none;
+}
+
+
+/* title of the route page */
+.route-list h1 {
+    font-size: 40px;
+    line-height: 1.1;
+}
+
+/* Last stop in grey instead of red */
+.stop-number-grey {
+    background: #4a4a4a;
+}
+
+/* distance and walking time */
+.route-facts {
+    display: flex;
+    gap: 24px;
+    font-size: 15px;
+    color: var(--color-grey);
+}
+
+.route-facts strong {
+    color: var(--color-text);
+    margin-left: 4px;
+}
+
+
+/* ===== 16 FOOTER bottom of the page ===== */
+
+.site-footer {
+    padding: 32px var(--space);
+    background: var(--color-panel);
+    font-size: 13px;
+    color: var(--color-grey);
+}
+
+/* title Hidden Ypres in the footer */
+.footer-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+/* ===== 17 DESKTOP from 900 pixels wide ===== */
+
+@media (min-width: 900px) {
+
+    /* more space left and right */
+    :root {
+        --space: 80px;
+    }
+
+    /* no 3 lines on desktop */
+    .menu-button {
+        display: none;
+    }
+
+    /* menu always visible and next to each other */
+    .main-nav {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        gap: 32px;
+        padding: 0;
+        border: none;
+    }
+
+    /* links next to each other */
+    .main-nav ul {
+        flex-direction: row;
+        gap: 32px;
+    }
+
+    /* smaler links on desktop */
+    .main-nav a {
+        font-size: 14px;
+    }
+
+    /* langauge switch in the middle of the bar */
+    .language-switch {
+        align-self: center;
+    }
+
+    /* hero with a fixed minimum height and text in teh middle */
+    .hero {
+        min-height: 600px;
+        align-items: center;
+    }
+
+    /* more space above and below the hero text */
+    .hero-content {
+        padding-top: 120px;
+        padding-bottom: 120px;
+    }
+
+    /* bigger title on desktop */
+    .hero h1 {
+        font-size: 64px;
+    }
+
+    /* bigger subtitle on desktop */
+    .hero-subtitle {
+        font-size: 24px;
+    }
+
+    /* bigger body text on desktop */
+    .hero-content p:not(.hero-subtitle),
+    .place-text > p:not(.place-subtitle):not(.audio-help):not(.audio-note),
+    .info-text > p {
+        font-size: 19px;
+    }
+
+    /* bigger logo on desktop */
+    .logo {
+        font-size: 22px;
+    }
+
+    /* more space around the hidden places */
+    .places {
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    /* bigger section title */
+    .places h2 {
+        font-size: 32px;
+        margin-bottom: 32px;
+    }
+
+    /* 3 cards next to each other */
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);   /* 3 equal columns */
+        gap: 24px;
+    }
+
+    /* bigger numbers on desktop */
+    .card-number {
+        font-size: 72px;
+    }
+
+    /* card titles a bit bigger */
+    .card h3 {
+        font-size: 20px;
+    }
+
+    /* list and map next to each other */
+    .route-map {
+        flex-direction: row;
+        align-items: center;
+        padding-right: 60px;
+        background: var(--color-panel);
+    }
+
+    /* list takes a fixed width on the left */
+    .route-list {
+        flex: 0 0 540px;
+        justify-content: center;
+        padding: 60px;
+        background: var(--color-panel);
+    }
+
+    /* bigger title on desktop */
+    .route-list h2 {
+        font-size: 40px;
+    }
+
+    /* map takes the rest of the space */
+    .map {
+        flex: 1;
+        border-radius: 12px;
+        overflow: hidden;         /* round corners on the map picture too */
+    }
+
+    /* bigger pins on desktop */
+    .map-pin {
+        width: 40px;
+        height: 40px;
+        margin: -20px 0 0 -20px;
+        border-width: 3px;
+        font-size: 18px;
+        line-height: 34px;
+    }
+
+    /* text left time right */
+    .last-post {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    /* bigger title on desktop */
+    .last-post h2 {
+        font-size: 40px;
+    }
+
+    /* time aligned to the right below each other */
+    .last-post-time {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    /* bigger time on desktop */
+    .last-post-clock {
+        font-size: 150px;
+    }
+
+    /* place page text left foto right */
+    .place-hero {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 80px;
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    /* text and photo take half of the space each */
+    .place-text,
+    .place-photo {
+        flex: 1;
+    }
+
+    /* bigger title on desktop */
+    .place-text h1 {
+        font-size: 56px;
+    }
+
+    /* bigger subtitle on desktop */
+    .place-subtitle {
+        font-size: 22px;
+    }
+
+    /* photo back on teh right on desktop */
+    .place-photo {
+        order: 0;
+    }
+
+    /* bigger titles in more info */
+    .info-text h2 {
+        font-size: 32px;
+    }
+
+    /* butons normal width on desktop */
+    .more-info .button-row .button {
+        width: auto;
+    }
+
+    /* foto a bit lower so it lines up with the title */
+    .place-photo {
+        margin-top: 20px;
+    }
+
+    /* photo with tower starts higher so the tower sits next to the title */
+    .photo-with-tower {
+        margin-top: -60px;
+    }
+
+    /* more space around the blocks on desktop */
+    .more-info {
+        gap: 96px;
+        padding-top: 96px;
+        padding-bottom: 96px;
+    }
+
+    /* text and photo next to each other */
+    .info-block {
+        flex-direction: row;
+        align-items: center;
+        gap: 80px;
+    }
+
+    /* txt and foto take half of the space each */
+    .info-block > * {
+        flex: 1;
+    }
+
+    /* no sticky bar on desktop */
+    .sticky-bar {
+        display: none;
+    }
+
+    /* no extra space at the bottom on desktop */
+    .with-sticky-bar {
+        padding-bottom: 0;
+    }
+
+    /* bigger title on the route page */
+    .route-list h1 {
+        font-size: 56px;
+    }
+}
