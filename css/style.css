@@ -433,7 +433,7 @@ button {
     font-size: 15px;
 }
 
-/* list of stops without numbers from the browser */
+/* list of stops without numbers from he browser */
 .route-stops {
     list-style: none;
     display: flex;
@@ -443,7 +443,7 @@ button {
     margin: 8px 0;
 }
 
-/* one stop number and text next to each other */
+/* one stop number nd text next to each other */
 .route-stops a {
     display: flex;
     align-items: center;
