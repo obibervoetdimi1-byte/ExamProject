@@ -14,9 +14,17 @@ const audioPlayer = document.querySelector(".audio-player");
 if (audioPlayer) {
     const audio = audioPlayer.querySelector("audio");
     const playButton = audioPlayer.querySelector(".audio-button");
-    const progressBar = audioPlayer.querySelector(".audio-bar");
-    const progress = audioPlayer.querySelector(".audio-progress");
+    const waves = audioPlayer.querySelector(".audio-waves");
     const timeText = audioPlayer.querySelector(".audio-time");
+
+
+    // make 40 litle waves
+    for (let i = 0; i < 40; i++) {
+        const wave = document.createElement("span");
+        waves.appendChild(wave);
+    }
+
+    const allWaves = waves.querySelectorAll("span");
 
 
     // ----- 2 Functions -----
@@ -51,18 +59,28 @@ if (audioPlayer) {
         timeText.textContent = formatTime(audio.duration);
     }
 
-    // make the red bar grow and show the time while playing
-    function updateProgress() {
-        const progressPercent = (audio.currentTime / audio.duration) * 100;
-        progress.style.width = progressPercent + "%";
+    // make the waves red while playing and show the time
+    function colorWaves() {
+        const part = audio.currentTime / audio.duration;
+        const redWaves = Math.floor(part * allWaves.length);
+
+        allWaves.forEach(function (wave, number) {
+            if (number < redWaves) {
+                wave.classList.add("played");
+            } else {
+                wave.classList.remove("played");
+            }
+        });
+
         timeText.textContent = formatTime(audio.currentTime);
     }
 
     // jump to a part of teh story when you click on the bar
-    function setProgress(event) {
-        const width = progressBar.clientWidth;
-        const clickX = event.offsetX;
-        audio.currentTime = (clickX / width) * audio.duration;
+    function jumpToClick(event) {
+        const box = waves.getBoundingClientRect();
+        const clickX = event.clientX - box.left;
+        audio.currentTime = (clickX / box.width) * audio.duration;
+        colorWaves();
     }
 
 
@@ -83,15 +101,17 @@ if (audioPlayer) {
     audio.addEventListener("loadedmetadata", showLength);
 
     // update the bar while playing
-    audio.addEventListener("timeupdate", updateProgress);
+    audio.addEventListener("timeupdate", colorWaves);
 
     // click on the bar to jump
-    progressBar.addEventListener("click", setProgress);
+    waves.addEventListener("click", jumpToClick);
 
     // go back to the start when the story is finished
     audio.addEventListener("ended", function () {
         pauseStory();
-        progress.style.width = "0%";
+        allWaves.forEach(function (wave) {
+            wave.classList.remove("played");
+        });
         showLength();
     });
 

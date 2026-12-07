@@ -20,8 +20,9 @@
    13 INFO LIST
    14 STICKY BAR bottom of the screen on phone
    15 ROUTE PAGE
-   16 FOOTER bottom of the page
-   17 DESKTOP from 900 pixels wide
+   16 POPPY LINE betwen sections
+   17 FOOTER bottom of the page
+   18 DESKTOP from 900 pixels wide
    ==================================================
 */
 
@@ -768,20 +769,43 @@ button {
     line-height: 1.3;
 }
 
-/* grey bar */
-.audio-bar {
-    height: 6px;
+/* row of litle waves you can click on */
+.audio-waves {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 28px;
     margin-top: 8px;
-    cursor: pointer;          /* hand when you can click on the bar */
-    background: #4a4a4a;
-    border-radius: 2px;
-    overflow: hidden;
+    cursor: pointer;          /* hand when you can click on it */
 }
 
-/* red part of the bar that grows while playing */
-.audio-progress {
-    width: 0%;
+/* one wave grey at the start */
+.audio-waves span {
+    flex: 1;
+    height: 40%;
+    background: #4a4a4a;
+    border-radius: 2px;
+}
+
+/* give the waves diffrent heigths so it looks like sound */
+.audio-waves span:nth-child(2n) {
+    height: 70%;
+}
+
+.audio-waves span:nth-child(3n) {
     height: 100%;
+}
+
+.audio-waves span:nth-child(5n) {
+    height: 55%;
+}
+
+.audio-waves span:nth-child(7n) {
+    height: 25%;
+}
+
+/* waves that are already played turn red */
+.audio-waves span.played {
     background: var(--color-red);
 }
 
@@ -1140,7 +1164,33 @@ button {
 }
 
 
-/* ===== 16 FOOTER bottom of the page ===== */
+/* ===== 16 POPPY LINE betwen sections ===== */
+
+/* thin line with a smal poppy in the midle */
+.poppy-line {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 32px var(--space);
+    background: var(--color-bg);
+}
+
+/* the 2 thin lines left and right of the poppy */
+.poppy-line::before,
+.poppy-line::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--color-line);
+}
+
+/* the poppy */
+.poppy-line img {
+    width: 20px;
+    height: 20px;
+}
+
+/* ===== 17 FOOTER bottom of the page ===== */
 
 .site-footer {
     padding: 32px var(--space);
@@ -1157,7 +1207,7 @@ button {
     margin-bottom: 4px;
 }
 
-/* ===== 17 DESKTOP from 900 pixels wide ===== */
+/* ===== 18 DESKTOP from 900 pixels wide ===== */
 
 @media (min-width: 900px) {
 
