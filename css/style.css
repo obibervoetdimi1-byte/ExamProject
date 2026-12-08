@@ -2,7 +2,7 @@
    ==================================================
    STYLE CSS Hidden Ypres
    mobile first the normal styles are for phon
-   teh desktop styles are at the bottom section 17
+   teh desktop styles are at the bottom section 19
    CONTENTS
    0 Fonts variables and basics
    1 HEADER top bar with logo and menu
@@ -433,7 +433,7 @@ button {
     font-size: 15px;
 }
 
-/* list of stops without numbers from he browser */
+/* list of stops without numbers from the browser */
 .route-stops {
     list-style: none;
     display: flex;
@@ -443,7 +443,7 @@ button {
     margin: 8px 0;
 }
 
-/* one stop number nd text next to each other */
+/* one stop number and text next to each other */
 .route-stops a {
     display: flex;
     align-items: center;
